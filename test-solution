@@ -1,11 +1,12 @@
 #!/bin/sh
-expected=$(read -e < $3)
-output=$($1 $2)
-if [[ $output == $expected ]] ; then
-		echo -en "\e[32mYes, this solution works\n\n"
-		$1 $4
-		echo "\e[0m"
+expected=$(cat $3)
+output=$($1 $2 | tail -1)
+if [ "x${output}" = "x${expected}" ] ; then
+		printf "\e[32mThis solution works on the sample, running it on input\e[0m\n\n"
+		real_output=$($1 $4)
+		echo $real_output | wl-copy
+		echo $real_output
 else
-		echo -en "\e[31m${output}\n"
-		echo -en "\e[31mNo, the solution did not work :<\n"
+		printf "\e[31mNo, the solution did not work :<\e[0m\n\n"
+		printf "${output}\n"
 fi

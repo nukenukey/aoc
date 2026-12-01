@@ -5,7 +5,7 @@
 		(mkdir (concat yr "/" day) t)
 		(find-file (concat yr "/" day "/src." src))
 		(async-shell-command (format "curl https://adventofcode.com/%s/day/%s/input -H \"cookie: session=$(cat $XDG_CONFIG_HOME/aoc-cookie)\" -o input" yr day))
-		(setq-local compile-command (concat "../../test-solution " src " sample.txt output.txt input"))
+		(setq-local compile-command (concat "../../test-solution ./src" src " ./sample.txt ./output.txt ./input"))
 		(delete-other-windows)
 		(split-window-right)
 		(windmove-right)
