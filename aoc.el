@@ -1,0 +1,47 @@
+;; -*- mode: lisp-interaction; -*-
+;; this file is designed to be loaded from dired in the root of an advent of code directory
+(setq aoc-root default-directory)
+(defun aoc/setup-aoc (yr d ext)
+	(interactive "syear: \ncday: \nssrc extension: src.")
+	(cd aoc-root)
+	(let* ((day (format "%c" d)) (dir (concat yr "/" day)) (src (concat "src." ext)))
+		(mkdir dir t)
+		(cd dir)
+		(find-file src)
+		(aoc/pull-down-input yr day "input")
+		(setq-local compile-command (concat "chmod +x " src " ; ../../test-solution ./" src))
+		(add-file-local-variable-prop-line 'compile-command compile-command)
+		(delete-other-windows)
+		(split-window-right)
+		(windmove-right)
+		(find-file "sample.txt")
+		(split-window-below)
+		(windmove-down)
+		(find-file "output.txt")
+		(windmove-up)))
+
+(defun aoc/pull-down-input (yr day fname)
+	(async-shell-command (format
+												"curl https://adventofcode.com/%s/day/%s/input -H \"cookie: session=$(cat $XDG_CONFIG_HOME/aoc-cookie)\" -o %s"
+												yr
+												day
+												(format "%c/%s/%c/%s" aoc-root yr day fname))))
+
+(defun aoc/part-two ()
+	(interactive)
+	(let* ((dir default-directory) (ext (f-ext (car (f-glob "src.*[!~]")))))
+		(find-file (concat "src." ext))
+		(write-file (concat "src2." ext))
+		(setq-local compile-command (concat "chmod +x " (concat "src2." ext) " ; ../../test-solution ./" (concat "src2." ext)))
+		(add-file-local-variable-prop-line 'compile-command compile-command)
+		(delete-other-windows)
+		(split-window-right)
+		(windmove-right)
+		(find-file "sample.txt")
+		(write-file "sample2.txt")
+		(split-window-below)
+		(windmove-down)
+		(find-file "output.txt")
+		(write-file "output2.txt")
+		(windmove-up)
+		))
