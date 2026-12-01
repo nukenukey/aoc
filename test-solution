@@ -1,9 +1,11 @@
 #!/bin/sh
-expected=$(cat $3)
-output=$($1 $2 | tail -1)
+case $1 in *"2"*)	part_two="2"	;; esac
+
+expected=$(cat output${part_two}.txt)
+output=$($1 sample${part_two}.txt | tail -1)
 if [ "x${output}" = "x${expected}" ] ; then
-		printf "\e[32mThis solution works on the sample, running it on input\e[0m\n\n"
-		real_output=$($1 $4)
+		printf "\e[32mThis solution works on the sample, running it on input and then copying it to the clipboard\e[0m\n\n"
+		real_output=$($1 input)
 		echo $real_output | wl-copy
 		echo $real_output
 else
